@@ -4,13 +4,13 @@ public class PlayerController : MonoBehaviour
 {
     public float moveSpeed = 5f;
     public float mouseSensitivity = 2f;
-    public GameObject wavePrefab; // Сюда мы положим нашу волну
+    public GameObject wavePrefab; [Header("Настройки эхолокации")]
+    public float clapVolume = 30f; // Громкость клика игрока
 
     private float verticalLookRotation;
 
     void Start()
     {
-        // Прячем и блокируем курсор мыши
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
     }
@@ -26,14 +26,19 @@ public class PlayerController : MonoBehaviour
         // Поворот камеры мышкой
         transform.Rotate(Vector3.up * Input.GetAxis("Mouse X") * mouseSensitivity);
         verticalLookRotation -= Input.GetAxis("Mouse Y") * mouseSensitivity;
-        verticalLookRotation = Mathf.Clamp(verticalLookRotation, -90f, 90f); // чтобы не сломать шею
+        verticalLookRotation = Mathf.Clamp(verticalLookRotation, -90f, 90f);
         Camera.main.transform.localEulerAngles = Vector3.right * verticalLookRotation;
 
-        // Клик левой кнопкой мыши для запуска эхолокации
+        // Клик мышкой
         if (Input.GetMouseButtonDown(0))
         {
-            // Создаем волну в позиции игрока
-            Instantiate(wavePrefab, transform.position, Quaternion.identity);
+            GameObject newWave = Instantiate(wavePrefab, transform.position, Quaternion.identity);
+
+            SoundWave waveScript = newWave.GetComponent<SoundWave>();
+            if (waveScript != null)
+            {
+                waveScript.maxRadius = clapVolume; // Передаем громкость игрока
+            }
         }
     }
 }
