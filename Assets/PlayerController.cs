@@ -37,7 +37,7 @@ public class PlayerController : MonoBehaviour
             SoundWave waveScript = newWave.GetComponent<SoundWave>();
             if (waveScript != null)
             {
-                waveScript.maxRadius = clapVolume; // Передаем громкость игрока
+                waveScript.maxRadius = clapVolume;
             }
         }
     }

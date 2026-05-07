@@ -10,11 +10,8 @@ public class SoundWave : MonoBehaviour
 
     void Start()
     {
-        // Получаем уникальный материал этой волны
         myMaterial = GetComponent<MeshRenderer>().material;
 
-        // Запоминаем максимальную (стартовую) яркость
-        // (Можешь изменить делитель 10f, если хочешь сделать волну в целом тусклее или ярче)
         baseBrightness = maxRadius / 10f;
     }
 
